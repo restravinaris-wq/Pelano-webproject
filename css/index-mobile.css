@@ -54,14 +54,36 @@
   .hero-buttons {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
+    width: 100%;
+    max-width: 100%;
+  }
+  
+  .btn {
+    display: block !important;
+    width: 100% !important;
+    padding: 14px 16px !important;
+    font-size: 14px !important;
+    min-height: 48px !important;
+    margin: 0 !important;
   }
   
   .hero-buttons .btn {
-    width: 100%;
-    padding: 12px 20px;
-    font-size: 13px;
-    min-height: 44px;
+    width: 100% !important;
+    padding: 14px 16px !important;
+    font-size: 14px !important;
+    min-height: 48px !important;
+  }
+  
+  .btn-primary {
+    background: var(--primary-color) !important;
+    color: var(--white) !important;
+  }
+  
+  .btn-secondary {
+    background: transparent !important;
+    color: var(--white) !important;
+    border: 2px solid var(--white) !important;
   }
   
   /* Carousel navigation - larger touch targets */
