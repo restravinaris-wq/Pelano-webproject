@@ -5,6 +5,8 @@ const navMenu = document.getElementById('nav-menu');
 if (hamburger && navMenu) {
     hamburger.addEventListener('click', () => {
         navMenu.classList.toggle('active');
+        hamburger.classList.toggle('active');
+        document.body.classList.toggle('menu-open');
         hamburger.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
     });
 
@@ -12,8 +14,20 @@ if (hamburger && navMenu) {
     document.querySelectorAll('.nav-menu a').forEach(link => {
         link.addEventListener('click', () => {
             navMenu.classList.remove('active');
+            hamburger.classList.remove('active');
+            document.body.classList.remove('menu-open');
             hamburger.textContent = '☰';
         });
+    });
+
+    // Close menu when pressing Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+            navMenu.classList.remove('active');
+            hamburger.classList.remove('active');
+            document.body.classList.remove('menu-open');
+            hamburger.textContent = '☰';
+        }
     });
 }
 

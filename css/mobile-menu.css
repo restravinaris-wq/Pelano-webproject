@@ -1,0 +1,265 @@
+/* ===== MOBILE MENU FIXES ===== */
+
+/* Desktop/Tablet Menu (Default) */
+.navbar {
+    background: rgba(255, 255, 255, 0.96);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo a.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.logo a.brand-logo img {
+    height: 120px;
+    width: auto;
+}
+
+/* Desktop Navigation Menu */
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 10px;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li {
+    white-space: nowrap;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 500;
+    padding: 12px 20px;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: var(--primary-color);
+    background: rgba(76, 175, 80, 0.1);
+    border-radius: 8px;
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--secondary-color);
+    padding: 8px;
+    flex-shrink: 0;
+}
+
+/* ===== TABLET MENU (≤768px) ===== */
+@media (max-width: 768px) {
+    .navbar {
+        width: 100%;
+        max-width: 100%;
+        padding: 0;
+        margin: 0;
+        overflow-x: hidden;
+    }
+
+    .navbar .container {
+        padding: 10px 14px;
+        height: auto;
+        gap: 10px;
+    }
+
+    .logo {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .logo a.brand-logo {
+        gap: 0.5rem;
+    }
+
+    .logo a.brand-logo img {
+        height: 50px;
+        width: auto;
+        min-width: 40px;
+    }
+
+    .logo a.brand-logo span {
+        font-size: 0.95rem;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Show hamburger button on tablet */
+    .hamburger {
+        display: block;
+        font-size: 1.5rem;
+        padding: 8px;
+        margin-left: auto;
+    }
+
+    /* Slide-out mobile menu */
+    .nav-menu {
+        position: fixed;
+        top: 56px;
+        left: -100%;
+        width: 100%;
+        max-width: 100%;
+        height: calc(100vh - 56px);
+        background: rgba(255, 255, 255, 0.99);
+        flex-direction: column;
+        gap: 0;
+        padding: 20px 0;
+        transition: left 0.3s ease-out;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        z-index: 999;
+        margin: 0;
+        box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-menu li {
+        width: 100%;
+        white-space: normal;
+        border-bottom: 1px solid rgba(31, 122, 76, 0.1);
+    }
+
+    .nav-menu a {
+        display: block;
+        padding: 16px 20px;
+        width: 100%;
+        text-align: left;
+        color: var(--text-color);
+        font-size: 1.05rem;
+        font-weight: 500;
+        border-left: 4px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+        background: rgba(76, 175, 80, 0.1);
+        border-left-color: var(--primary-color);
+        color: var(--primary-color);
+        padding-left: 24px;
+    }
+
+    .nav-menu a::before {
+        content: none;
+    }
+}
+
+/* ===== MOBILE MENU (≤480px) ===== */
+@media (max-width: 480px) {
+    .navbar .container {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .logo a.brand-logo img {
+        height: 44px;
+        width: auto;
+        min-width: 36px;
+    }
+
+    .logo a.brand-logo span {
+        font-size: 0.9rem;
+        display: none;
+    }
+
+    .hamburger {
+        font-size: 1.4rem;
+        padding: 6px 8px;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 50px;
+        left: -100%;
+        width: 100%;
+        max-width: 100%;
+        height: calc(100vh - 50px);
+        background: rgba(255, 255, 255, 0.99);
+        padding: 16px 0;
+        transition: left 0.3s ease-out;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-menu li {
+        width: 100%;
+        border-bottom: 1px solid rgba(31, 122, 76, 0.08);
+    }
+
+    .nav-menu a {
+        padding: 14px 16px;
+        width: 100%;
+        font-size: 1rem;
+    }
+
+    .nav-menu a:active {
+        background: rgba(76, 175, 80, 0.15);
+        border-left-color: var(--primary-color);
+    }
+}
+
+/* ===== HAMBURGER ANIMATION ===== */
+.hamburger.active {
+    color: var(--primary-color);
+}
+
+/* Smooth transitions */
+.nav-menu {
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+    .hamburger,
+    .nav-menu {
+        transition: none;
+    }
+}
+
+/* Ensure menu doesn't interfere with page content */
+body:not(.menu-open) {
+    overflow: auto;
+}
+
+body.menu-open {
+    overflow: hidden;
+}
+
+/* ===== MENU FIXES END ===== */
