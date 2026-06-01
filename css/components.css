@@ -124,6 +124,25 @@ body.dark-mode .notification-info {
 }
 
 /* Responsive */
+@media (max-width: 768px) {
+    .notification {
+        top: 15px;
+        right: 15px;
+        left: 15px;
+        min-width: auto;
+        max-width: calc(100% - 30px);
+        font-size: 0.9rem;
+    }
+
+    .dark-mode-toggle {
+        bottom: 15px;
+        left: 15px;
+        width: 48px;
+        height: 48px;
+        font-size: 1.3rem;
+    }
+}
+
 @media (max-width: 480px) {
     .notification {
         top: 10px;
@@ -131,6 +150,15 @@ body.dark-mode .notification-info {
         left: 10px;
         min-width: auto;
         max-width: 100%;
+        font-size: 0.85rem;
+    }
+
+    .dark-mode-toggle {
+        bottom: 10px;
+        left: 10px;
+        width: 44px;
+        height: 44px;
+        font-size: 1.2rem;
     }
 }
 
