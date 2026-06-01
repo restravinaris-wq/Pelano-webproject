@@ -1,4 +1,5 @@
 /* ===== NOTIFICATIONS ===== */
+/* Ensure notifications don't cause overflow */
 .notification {
     position: fixed;
     top: 20px;
@@ -14,6 +15,7 @@
     z-index: var(--z-tooltip);
     animation: slideInRight 0.3s ease-out;
     transition: all 0.3s ease;
+    word-wrap: break-word;
 }
 
 @keyframes slideInRight {

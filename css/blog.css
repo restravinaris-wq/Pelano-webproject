@@ -2,12 +2,23 @@
    BLOG COMPONENT STYLES
    ======================================== */
 
+/* Responsive image fix for blog */
+.blog-img,
+.blog-image img {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
 /* Blog Grid */
 #blog-posts {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: var(--spacing-lg);
     margin: var(--spacing-xl) 0;
+    width: 100%;
+    overflow-x: hidden;
 }
 
 @media (max-width: 768px) {
