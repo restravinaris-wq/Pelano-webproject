@@ -6,6 +6,61 @@
     <meta name="description" content="Blog post - Pelano Resources Ltd forest products insights.">
     <title>Blog Post - Pelano Resources Ltd</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-light: #52B788;
+            --accent: #c38b44;
+            --dark: #16312d;
+            --dark-light: #56645d;
+            --light-bg: #edf2eb;
+            --text-primary: #16312d;
+            --text-secondary: #56645d;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .accent-text {
+            color: var(--accent);
+        }
+    </style>
 </head>
 <body class="font-sans text-gray-900 dark:text-white dark:bg-gray-900">
     <!-- Navigation -->
@@ -17,13 +72,13 @@
                     <span class="font-bold text-lg hidden sm:inline">Pelano Resources</span>
                 </div>
                 <div class="hidden md:flex space-x-8">
-                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Home</a>
-                    <a href="about.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">About</a>
-                    <a href="products.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Products</a>
-                    <a href="services.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Services</a>
-                    <a href="gallery.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Gallery</a>
-                    <a href="testimonials.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Testimonials</a>
-                    <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Contact</a>
+                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Home</a>
+                    <a href="about.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">About</a>
+                    <a href="products.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Products</a>
+                    <a href="services.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Services</a>
+                    <a href="gallery.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Gallery</a>
+                    <a href="testimonials.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Testimonials</a>
+                    <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Contact</a>
                 </div>
                 <button class="md:hidden text-2xl" id="menu-toggle">☰</button>
             </div>
@@ -63,9 +118,9 @@
                         <!-- Social Sharing -->
                         <div class="flex items-center gap-4">
                             <span class="font-semibold text-gray-900 dark:text-white">Share this article:</span>
-                            <a href="#" onclick="shareOn('facebook')" class="text-blue-600 hover:text-blue-700 font-semibold">📘 Facebook</a>
+                            <a href="#" onclick="shareOn('facebook')" class="text-green-600 hover:text-green-700 font-semibold">📘 Facebook</a>
                             <a href="#" onclick="shareOn('twitter')" class="text-blue-400 hover:text-blue-500 font-semibold">𝕏 Twitter</a>
-                            <a href="#" onclick="shareOn('linkedin')" class="text-blue-700 hover:text-blue-800 font-semibold">💼 LinkedIn</a>
+                            <a href="#" onclick="shareOn('linkedin')" class="text-green-700 hover:text-green-800 font-semibold">💼 LinkedIn</a>
                             <a href="#" onclick="shareOn('email')" class="text-gray-700 hover:text-gray-800 font-semibold dark:text-gray-300">✉️ Email</a>
                         </div>
                     </div>
@@ -95,10 +150,10 @@
             </article>
 
             <!-- CTA Section -->
-            <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white rounded-lg p-8 mt-12">
+            <section class="bg-gradient-to-r from-green-600 to-green-700 text-white rounded-lg p-8 mt-12">
                 <h3 class="text-2xl font-bold mb-4">Need Quality Forest Products?</h3>
                 <p class="text-lg mb-6">Get expert guidance and premium materials from Pelano Resources</p>
-                <a href="contact.html" class="inline-block bg-white text-blue-600 hover:bg-gray-100 font-bold py-3 px-8 rounded transition">Contact Our Team</a>
+                <a href="contact.html" class="inline-block bg-white text-green-600 hover:bg-gray-100 font-bold py-3 px-8 rounded transition">Contact Our Team</a>
             </section>
 
             <!-- Related Articles -->
@@ -110,7 +165,7 @@
                         <div class="p-6">
                             <h3 class="text-xl font-bold mb-2"><a href="blog-detail.html">Understanding Pressure Treatment</a></h3>
                             <p class="text-gray-600 dark:text-gray-400 mb-4">Learn about the pressure treatment process and its benefits for durability.</p>
-                            <a href="blog-detail.html" class="text-blue-600 hover:underline font-semibold">Read More →</a>
+                            <a href="blog-detail.html" class="text-green-600 hover:underline font-semibold">Read More →</a>
                         </div>
                     </article>
                     <article class="bg-gray-50 dark:bg-gray-700 rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition">
@@ -118,7 +173,7 @@
                         <div class="p-6">
                             <h3 class="text-xl font-bold mb-2"><a href="blog-detail.html">Sustainable Forestry in Tanzania</a></h3>
                             <p class="text-gray-600 dark:text-gray-400 mb-4">Discover how responsible forestry supports environmental conservation.</p>
-                            <a href="blog-detail.html" class="text-blue-600 hover:underline font-semibold">Read More →</a>
+                            <a href="blog-detail.html" class="text-green-600 hover:underline font-semibold">Read More →</a>
                         </div>
                     </article>
                 </div>

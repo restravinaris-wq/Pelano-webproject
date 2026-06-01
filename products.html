@@ -6,6 +6,61 @@
     <meta name="description" content="Pelano Resources Ltd Products - Treated timber, utility poles, marine plywood and more.">
     <title>Products - Pelano Resources Ltd</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-light: #52B788;
+            --accent: #c38b44;
+            --dark: #16312d;
+            --dark-light: #56645d;
+            --light-bg: #edf2eb;
+            --text-primary: #16312d;
+            --text-secondary: #56645d;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .accent-text {
+            color: var(--accent);
+        }
+    </style>
 </head>
 <body class="font-sans text-gray-900 dark:text-white dark:bg-gray-900">
     <!-- Navigation -->
@@ -17,20 +72,20 @@
                     <span class="font-bold text-lg hidden sm:inline">Pelano Resources</span>
                 </div>
                 <div class="hidden md:flex space-x-8">
-                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Home</a>
-                    <a href="about.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">About</a>
-                    <a href="products.html" class="text-blue-600 hover:text-blue-700 font-semibold">Products</a>
-                    <a href="services.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Services</a>
-                    <a href="gallery.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Gallery</a>
-                    <a href="testimonials.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Testimonials</a>
-                    <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Contact</a>
+                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Home</a>
+                    <a href="about.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">About</a>
+                    <a href="products.html" class="text-green-600 hover:text-green-700 font-semibold">Products</a>
+                    <a href="services.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Services</a>
+                    <a href="gallery.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Gallery</a>
+                    <a href="testimonials.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Testimonials</a>
+                    <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Contact</a>
                 </div>
                 <button class="md:hidden text-2xl" id="menu-toggle">☰</button>
             </div>
             <div id="mobile-menu" class="hidden md:hidden pb-4">
                 <a href="index.html" class="block py-2 text-gray-700 dark:text-gray-300">Home</a>
                 <a href="about.html" class="block py-2 text-gray-700 dark:text-gray-300">About</a>
-                <a href="products.html" class="block py-2 text-blue-600 font-semibold">Products</a>
+                <a href="products.html" class="block py-2 text-green-600 font-semibold">Products</a>
                 <a href="services.html" class="block py-2 text-gray-700 dark:text-gray-300">Services</a>
                 <a href="gallery.html" class="block py-2 text-gray-700 dark:text-gray-300">Gallery</a>
                 <a href="testimonials.html" class="block py-2 text-gray-700 dark:text-gray-300">Testimonials</a>
@@ -40,7 +95,7 @@
     </nav>
 
     <!-- Page Header -->
-    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
+    <section class="bg-gradient-to-r from-green-600 to-green-700 text-white py-16">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <h1 class="text-4xl sm:text-5xl font-bold mb-4">Our Products</h1>
             <p class="text-lg">Premium forest products for construction, industrial and commercial applications</p>
@@ -51,10 +106,10 @@
     <section class="py-8 bg-gray-100 dark:bg-gray-700">
         <div class="max-w-7xl mx-auto px-4">
             <div class="flex flex-wrap gap-3 justify-center">
-                <button class="filter-btn active px-6 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-700" data-filter="all">All Products</button>
-                <button class="filter-btn px-6 py-2 rounded-full bg-gray-300 dark:bg-gray-600 hover:bg-blue-600 hover:text-white" data-filter="timber">Treated Timber</button>
-                <button class="filter-btn px-6 py-2 rounded-full bg-gray-300 dark:bg-gray-600 hover:bg-blue-600 hover:text-white" data-filter="poles">Utility Poles</button>
-                <button class="filter-btn px-6 py-2 rounded-full bg-gray-300 dark:bg-gray-600 hover:bg-blue-600 hover:text-white" data-filter="plywood">Plywood</button>
+                <button class="filter-btn active px-6 py-2 rounded-full bg-green-600 text-white hover:bg-green-700" data-filter="all">All Products</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-gray-300 dark:bg-gray-600 hover:bg-green-600 hover:text-white" data-filter="timber">Treated Timber</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-gray-300 dark:bg-gray-600 hover:bg-green-600 hover:text-white" data-filter="poles">Utility Poles</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-gray-300 dark:bg-gray-600 hover:bg-green-600 hover:text-white" data-filter="plywood">Plywood</button>
             </div>
         </div>
     </section>
@@ -69,7 +124,7 @@
                     <div class="p-6">
                         <h3 class="text-xl font-bold mb-2">Treated Sleepers</h3>
                         <p class="text-gray-600 dark:text-gray-400 mb-4">Railway grade sleepers with pressure treatment</p>
-                        <span class="text-blue-600 font-semibold hover:underline">View Details →</span>
+                        <span class="text-green-600 font-semibold hover:underline">View Details →</span>
                     </div>
                 </div>
 
@@ -78,7 +133,7 @@
                     <div class="p-6">
                         <h3 class="text-xl font-bold mb-2">Telecom Poles</h3>
                         <p class="text-gray-600 dark:text-gray-400 mb-4">Durable poles for communications infrastructure</p>
-                        <span class="text-blue-600 font-semibold hover:underline">View Details →</span>
+                        <span class="text-green-600 font-semibold hover:underline">View Details →</span>
                     </div>
                 </div>
 
@@ -87,7 +142,7 @@
                     <div class="p-6">
                         <h3 class="text-xl font-bold mb-2">Marine Plywood</h3>
                         <p class="text-gray-600 dark:text-gray-400 mb-4">Water-resistant plywood for marine use</p>
-                        <span class="text-blue-600 font-semibold hover:underline">View Details →</span>
+                        <span class="text-green-600 font-semibold hover:underline">View Details →</span>
                     </div>
                 </div>
 
@@ -96,7 +151,7 @@
                     <div class="p-6">
                         <h3 class="text-xl font-bold mb-2">Timber Boards</h3>
                         <p class="text-gray-600 dark:text-gray-400 mb-4">Treated boards for construction projects</p>
-                        <span class="text-blue-600 font-semibold hover:underline">View Details →</span>
+                        <span class="text-green-600 font-semibold hover:underline">View Details →</span>
                     </div>
                 </div>
 
@@ -105,7 +160,7 @@
                     <div class="p-6">
                         <h3 class="text-xl font-bold mb-2">Utility Poles</h3>
                         <p class="text-gray-600 dark:text-gray-400 mb-4">Power distribution poles</p>
-                        <span class="text-blue-600 font-semibold hover:underline">View Details →</span>
+                        <span class="text-green-600 font-semibold hover:underline">View Details →</span>
                     </div>
                 </div>
 
@@ -114,7 +169,7 @@
                     <div class="p-6">
                         <h3 class="text-xl font-bold mb-2">Pallets</h3>
                         <p class="text-gray-600 dark:text-gray-400 mb-4">Storage and transport pallets</p>
-                        <span class="text-blue-600 font-semibold hover:underline">View Details →</span>
+                        <span class="text-green-600 font-semibold hover:underline">View Details →</span>
                     </div>
                 </div>
             </div>
@@ -159,17 +214,17 @@
             <p id="modal-description" class="text-gray-600 dark:text-gray-400 mb-6"></p>
             <div class="flex gap-4">
                 <button onclick="closeModal()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 rounded">Close</button>
-                <a href="contact.html" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 rounded text-center">Get Quote</a>
+                <a href="contact.html" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded text-center">Get Quote</a>
             </div>
         </div>
     </div>
 
     <!-- CTA Section -->
-    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
+    <section class="bg-gradient-to-r from-green-600 to-green-700 text-white py-16">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <h2 class="text-3xl font-bold mb-4">Need More Information?</h2>
             <p class="text-lg mb-8">Contact our sales team for pricing, availability, and bulk order discounts.</p>
-            <a href="contact.html" class="inline-block bg-white text-blue-600 hover:bg-gray-100 font-bold py-3 px-8 rounded transition">Get a Quote Today</a>
+            <a href="contact.html" class="inline-block bg-white text-green-600 hover:bg-gray-100 font-bold py-3 px-8 rounded transition">Get a Quote Today</a>
         </div>
     </section>
 
@@ -223,10 +278,10 @@
             btn.addEventListener('click', function() {
                 const filter = this.getAttribute('data-filter');
                 document.querySelectorAll('.filter-btn').forEach(b => {
-                    b.classList.remove('bg-blue-600', 'text-white');
+                    b.classList.remove('bg-green-600', 'text-white');
                     b.classList.add('bg-gray-300', 'dark:bg-gray-600');
                 });
-                this.classList.add('bg-blue-600', 'text-white');
+                this.classList.add('bg-green-600', 'text-white');
                 this.classList.remove('bg-gray-300', 'dark:bg-gray-600');
 
                 document.querySelectorAll('.product-card').forEach(card => {

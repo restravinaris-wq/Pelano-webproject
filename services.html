@@ -6,6 +6,61 @@
     <meta name="description" content="Services offered by Pelano Resources Ltd - Forest products supply and delivery.">
     <title>Services - Pelano Resources Ltd</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #4CAF50;
+            --primary-light: #52B788;
+            --accent: #c38b44;
+            --dark: #16312d;
+            --dark-light: #56645d;
+            --light-bg: #edf2eb;
+            --text-primary: #16312d;
+            --text-secondary: #56645d;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .accent-text {
+            color: var(--accent);
+        }
+    </style>
 </head>
 <body class="font-sans text-gray-900 dark:text-white dark:bg-gray-900">
     <!-- Navigation -->
@@ -17,13 +72,13 @@
                     <span class="font-bold text-lg hidden sm:inline">Pelano Resources</span>
                 </div>
                 <div class="hidden md:flex space-x-8">
-                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Home</a>
-                    <a href="about.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">About</a>
-                    <a href="products.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Products</a>
-                    <a href="services.html" class="text-blue-600 hover:text-blue-700 font-semibold">Services</a>
-                    <a href="gallery.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Gallery</a>
-                    <a href="testimonials.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Testimonials</a>
-                    <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Contact</a>
+                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Home</a>
+                    <a href="about.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">About</a>
+                    <a href="products.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Products</a>
+                    <a href="services.html" class="text-green-600 hover:text-green-700 font-semibold">Services</a>
+                    <a href="gallery.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Gallery</a>
+                    <a href="testimonials.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Testimonials</a>
+                    <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-green-600">Contact</a>
                 </div>
                 <button class="md:hidden text-2xl" id="menu-toggle">☰</button>
             </div>
@@ -31,7 +86,7 @@
                 <a href="index.html" class="block py-2 text-gray-700 dark:text-gray-300">Home</a>
                 <a href="about.html" class="block py-2 text-gray-700 dark:text-gray-300">About</a>
                 <a href="products.html" class="block py-2 text-gray-700 dark:text-gray-300">Products</a>
-                <a href="services.html" class="block py-2 text-blue-600 font-semibold">Services</a>
+                <a href="services.html" class="block py-2 text-green-600 font-semibold">Services</a>
                 <a href="gallery.html" class="block py-2 text-gray-700 dark:text-gray-300">Gallery</a>
                 <a href="testimonials.html" class="block py-2 text-gray-700 dark:text-gray-300">Testimonials</a>
                 <a href="contact.html" class="block py-2 text-gray-700 dark:text-gray-300">Contact</a>
@@ -40,7 +95,7 @@
     </nav>
 
     <!-- Page Header -->
-    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
+    <section class="bg-gradient-to-r from-green-600 to-green-700 text-white py-16">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <h1 class="text-4xl sm:text-5xl font-bold mb-4">Our Services</h1>
             <p class="text-lg">Comprehensive forest product solutions for your business needs</p>
@@ -89,19 +144,19 @@
                 <div class="space-y-6">
                     <div>
                         <h4 class="text-xl font-bold mb-2 flex items-center gap-3">
-                            <span class="text-blue-600">✓</span> Industry Experience
+                            <span class="text-green-600">✓</span> Industry Experience
                         </h4>
                         <p class="text-gray-600 dark:text-gray-400">Years of proven experience serving contractors, builders, manufacturers, and enterprises across Tanzania and East Africa.</p>
                     </div>
                     <div>
                         <h4 class="text-xl font-bold mb-2 flex items-center gap-3">
-                            <span class="text-blue-600">✓</span> Quality Guarantee
+                            <span class="text-green-600">✓</span> Quality Guarantee
                         </h4>
                         <p class="text-gray-600 dark:text-gray-400">Every product meets international standards and is backed by our quality assurance guarantee.</p>
                     </div>
                     <div>
                         <h4 class="text-xl font-bold mb-2 flex items-center gap-3">
-                            <span class="text-blue-600">✓</span> Flexible Orders
+                            <span class="text-green-600">✓</span> Flexible Orders
                         </h4>
                         <p class="text-gray-600 dark:text-gray-400">From small orders to large bulk purchases, we accommodate all project sizes and requirements.</p>
                     </div>
@@ -109,19 +164,19 @@
                 <div class="space-y-6">
                     <div>
                         <h4 class="text-xl font-bold mb-2 flex items-center gap-3">
-                            <span class="text-blue-600">✓</span> Reliable Logistics
+                            <span class="text-green-600">✓</span> Reliable Logistics
                         </h4>
                         <p class="text-gray-600 dark:text-gray-400">Professional delivery team with modern equipment ensuring safe transport and on-time arrival.</p>
                     </div>
                     <div>
                         <h4 class="text-xl font-bold mb-2 flex items-center gap-3">
-                            <span class="text-blue-600">✓</span> Competitive Pricing
+                            <span class="text-green-600">✓</span> Competitive Pricing
                         </h4>
                         <p class="text-gray-600 dark:text-gray-400">Best rates in the market with transparent pricing and volume discounts for bulk orders.</p>
                     </div>
                     <div>
                         <h4 class="text-xl font-bold mb-2 flex items-center gap-3">
-                            <span class="text-blue-600">✓</span> Customer Focused
+                            <span class="text-green-600">✓</span> Customer Focused
                         </h4>
                         <p class="text-gray-600 dark:text-gray-400">Your success is our priority. We work closely to understand and meet all your specific needs.</p>
                     </div>
@@ -131,11 +186,11 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
+    <section class="bg-gradient-to-r from-green-600 to-green-700 text-white py-16">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <h2 class="text-3xl font-bold mb-4">Ready to Get Started?</h2>
             <p class="text-lg mb-8">Let's discuss how we can support your business with quality forest products and professional service.</p>
-            <a href="contact.html" class="inline-block bg-white text-blue-600 hover:bg-gray-100 font-bold py-3 px-8 rounded transition">Contact Us Today</a>
+            <a href="contact.html" class="inline-block bg-white text-green-600 hover:bg-gray-100 font-bold py-3 px-8 rounded transition">Contact Us Today</a>
         </div>
     </section>
 
