@@ -1,18 +1,25 @@
 /* ===== MOBILE PATCHES START ===== */
+* {
+    box-sizing: border-box;
+}
+
 html {
     width: 100%;
     height: 100%;
+    overflow-x: hidden;
 }
 
-html, body {
+body {
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
     -webkit-overflow-scrolling: touch;
     -webkit-text-size-adjust: 100%;
+    margin: 0 !important;
+    padding: 0 !important;
 }
 
-/* Prevent horizontal scrolling on all container elements */
+/* Force all elements to respect viewport width */
 .container,
 section,
 .page-header,
@@ -33,31 +40,44 @@ section,
 .nav-menu,
 main,
 article,
-aside {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    padding-left: max(0px, env(safe-area-inset-left));
-    padding-right: max(0px, env(safe-area-inset-right));
+aside,
+div {
+    box-sizing: border-box;
 }
 
 @media (max-width: 768px) {
-    .navbar {
-        width: 100vw;
-        left: 0;
-        right: 0;
+    * {
+        max-width: 100% !important;
+        box-sizing: border-box;
     }
 
-    .navbar .container {
-        padding: 10px 12px;
+    body {
         width: 100%;
-        max-width: 100%;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .navbar {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
         overflow-x: hidden;
     }
 
+    .navbar .container {
+        padding: 10px 12px !important;
+        width: 100%;
+        max-width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0;
+    }
+
     .logo a.brand-logo img {
-        height: 50px;
-        width: auto;
+        height: 50px !important;
+        width: auto !important;
         min-width: 50px;
         max-width: 50px;
     }
@@ -70,18 +90,21 @@ aside {
         font-size: 1.1rem;
     }
 
-    .hero {
+    .hero,
+    .hero-slide {
         height: auto;
         min-height: 50vh;
-        padding: 40px 16px 30px;
-        margin-top: 56px;
+        padding: 40px 12px 30px !important;
+        margin-top: 56px !important;
         background-attachment: scroll;
         width: 100%;
+        max-width: 100%;
     }
 
     .hero-content {
-        padding: 16px;
+        padding: 12px !important;
         width: 100%;
+        max-width: 100%;
     }
 
     .hero-content h1 {
@@ -96,17 +119,20 @@ aside {
     .hero-buttons {
         gap: 10px;
         width: 100%;
+        max-width: 100%;
     }
 
     .btn {
         min-height: 44px;
-        padding: 10px 18px;
+        padding: 10px 18px !important;
+        max-width: 100%;
     }
 
     .page-header {
-        padding: 100px 16px 50px;
-        margin-top: 56px;
+        padding: 80px 12px 40px !important;
+        margin-top: 56px !important;
         width: 100%;
+        max-width: 100%;
     }
 
     .page-header h1 {
@@ -130,8 +156,10 @@ aside {
     .professional-content {
         grid-template-columns: 1fr;
         gap: 24px;
-        padding: 0 16px;
+        padding: 0 12px !important;
         width: 100%;
+        max-width: 100%;
+        margin: 0 !important;
     }
 
     .products-grid,
@@ -141,6 +169,7 @@ aside {
     .stats-section .features-grid {
         grid-template-columns: 1fr;
         width: 100%;
+        max-width: 100%;
     }
 
     .product-images-carousel,
@@ -153,37 +182,45 @@ aside {
         aspect-ratio: 16 / 9;
         max-height: 240px;
         width: 100%;
+        max-width: 100%;
     }
 
     .modal-content {
-        width: calc(100vw - 32px);
-        margin: 16px;
-        max-width: calc(100% - 32px);
+        width: calc(100% - 24px) !important;
+        margin: 16px 12px !important;
+        max-width: calc(100% - 24px);
     }
 
     .modal-body {
-        padding: 18px;
+        padding: 18px !important;
         width: 100%;
+        max-width: 100%;
     }
 
     .search-box {
         flex-direction: column;
         gap: 10px;
         width: 100%;
-        padding: 0 16px;
+        max-width: 100%;
+        padding: 0 12px !important;
+        margin: 0 !important;
     }
 
     .search-box input,
     .search-box button {
         border-radius: 8px;
-        width: 100%;
+        width: 100% !important;
+        max-width: 100%;
     }
 
     .category-filters {
         justify-content: flex-start;
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
-        padding: 0 16px;
+        padding: 0 12px !important;
+        margin: 0 !important;
+        width: 100%;
+        max-width: 100%;
     }
 
     .filter-btn {
@@ -196,13 +233,15 @@ aside {
     .why-choose-us {
         background-attachment: scroll;
         width: 100%;
-        padding: 0 16px;
+        max-width: 100%;
+        padding: 40px 12px !important;
+        margin: 0 !important;
     }
 
     .why-choose-us::after {
         width: 140px;
         height: 140px;
-        right: 8px;
+        right: 0;
         top: 60%;
         opacity: 0.04;
     }
@@ -211,7 +250,9 @@ aside {
         grid-template-columns: 1fr;
         gap: 24px;
         width: 100%;
-        padding: 0 16px;
+        max-width: 100%;
+        padding: 0 12px !important;
+        margin: 0 !important;
     }
 
     .footer-social-links a {
@@ -228,23 +269,25 @@ aside {
     .map-frame-wrapper iframe {
         min-height: 280px;
         width: 100%;
+        max-width: 100%;
     }
 
     .nav-menu {
         position: fixed;
         top: 56px;
         left: -100%;
-        width: 100vw;
+        width: 100%;
         max-width: 100%;
         height: calc(100vh - 56px);
         background: rgba(255, 255, 255, 0.98);
         flex-direction: column;
         gap: 8px;
-        padding: 16px 0;
+        padding: 16px 0 !important;
         transition: left 0.3s ease;
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
         z-index: 999;
+        margin: 0 !important;
     }
 
     .nav-menu.active {
@@ -256,10 +299,33 @@ aside {
         text-align: left;
         padding: 12px 16px;
         white-space: normal;
+        max-width: 100%;
     }
 
     .hamburger {
         display: block;
+    }
+
+    /* Force all sections to fit */
+    section {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow-x: hidden;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 12px !important;
+        margin: 0 !important;
+    }
+
+    /* Override inline styles that cause overflow */
+    .industries-section {
+        padding: 40px 12px !important;
+        width: 100%;
     }
 }
 
@@ -268,14 +334,21 @@ aside {
         font-size: 13px;
     }
 
-    .navbar .container {
-        padding: 8px 12px;
+    body {
         width: 100%;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .navbar .container {
+        padding: 8px 10px !important;
+        width: 100%;
+        max-width: 100%;
     }
 
     .logo a.brand-logo img {
-        height: 44px;
-        width: auto;
+        height: 44px !important;
+        width: auto !important;
         max-width: 44px;
     }
 
@@ -287,14 +360,17 @@ aside {
         font-size: 1rem;
     }
 
-    .hero {
+    .hero,
+    .hero-slide {
         min-height: 40vh;
-        padding: 32px 12px 24px;
+        padding: 32px 10px 24px !important;
         width: 100%;
+        max-width: 100%;
     }
 
     .hero-content {
-        padding: 12px;
+        padding: 10px !important;
+        width: 100%;
     }
 
     .hero-content h1 {
@@ -321,8 +397,9 @@ aside {
     }
 
     .product-info {
-        padding: 12px;
+        padding: 12px !important;
         width: 100%;
+        max-width: 100%;
     }
 
     .product-info h3 {
@@ -341,8 +418,9 @@ aside {
     .mv-card,
     .service-card,
     .feature-card {
-        padding: 20px 14px;
+        padding: 20px 12px !important;
         width: 100%;
+        max-width: 100%;
     }
 
     .footer-section h3,
@@ -359,24 +437,26 @@ aside {
     .contact-grid-large,
     .mv-grid,
     .professional-content {
-        padding: 0 12px;
+        padding: 0 10px !important;
         gap: 20px;
     }
 
     .footer-grid {
-        padding: 0 12px;
+        padding: 0 10px !important;
     }
 
     .search-box {
-        padding: 0 12px;
+        padding: 0 10px !important;
     }
 
     .why-choose-us {
-        padding: 0 12px;
+        padding: 0 10px !important;
     }
 
     .page-header {
-        padding: 80px 12px 40px;
+        padding: 80px 10px 40px !important;
+        width: 100%;
+        max-width: 100%;
     }
 
     .page-header h1 {
@@ -386,7 +466,27 @@ aside {
     .nav-menu {
         top: 50px;
         height: calc(100vh - 50px);
-        padding: 12px 0;
+        padding: 10px 0 !important;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 10px !important;
+        margin: 0 !important;
+    }
+
+    section {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 !important;
+        margin: 0 !important;
+        overflow-x: hidden;
+    }
+
+    .industries-section {
+        padding: 32px 10px !important;
+        width: 100%;
     }
 }
 
