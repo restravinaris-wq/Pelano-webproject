@@ -6,40 +6,8 @@
     <meta name="description" content="Testimonials from Pelano Resources clients - Satisfied customers in Tanzania.">
     <title>Testimonials - Pelano Resources Ltd</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/design-system.css">
     <style>
-        :root {
-            --primary-color: #4CAF50;
-            --secondary-color: #52B788;
-            --accent-color: #c38b44;
-            --text-color: #16312d;
-            --light-text: #56645d;
-            --bg-light: #edf2eb;
-        }
-
-        body {
-            background: linear-gradient(180deg, #f8f7f1 0%, #e7ede5 100%);
-            color: var(--text-color);
-        }
-
-        .section-title {
-            color: var(--primary-color);
-            font-weight: 700;
-            position: relative;
-            padding-bottom: 15px;
-        }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background: var(--primary-color);
-            border-radius: 2px;
-        }
-
         .testimonial-carousel {
             position: relative;
         }
@@ -53,49 +21,67 @@
             display: block;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .testimonial-card {
-            background: white;
-            border-radius: 12px;
-            padding: 40px;
-            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.1);
-            transition: all 0.3s ease;
-        }
-
-        .testimonial-card:hover {
-            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.2);
-            transform: translateY(-5px);
-        }
-
         .featured-testimonial {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            background: linear-gradient(135deg, #1b7034, #2d9b4a);
             color: white;
             border-radius: 12px;
-            padding: 50px;
-            box-shadow: 0 8px 30px rgba(76, 175, 80, 0.3);
-            margin-bottom: 30px;
+            padding: 3rem;
+            box-shadow: 0 8px 30px rgba(27, 112, 52, 0.3);
+            margin-bottom: 2rem;
         }
 
         .star-rating {
-            color: var(--accent-color);
-            font-size: 1.2rem;
-            margin-bottom: 20px;
+            color: #d4a574;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
         }
 
         .testimonial-text {
             font-size: 1.1rem;
             font-style: italic;
             line-height: 1.8;
-            margin-bottom: 20px;
+            margin-bottom: 1.5rem;
         }
 
-        .testimonial-author {
+        .carousel-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 2rem;
+        }
+
+        .carousel-nav button {
+            background: #1b7034;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
             font-weight: 600;
-            font-size: 1rem;
+        }
+
+        .carousel-nav button:hover {
+            background: #d4a574;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .featured-testimonial {
+                padding: 2rem;
+            }
+
+            .testimonial-text {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
         }
 
         .testimonial-role {

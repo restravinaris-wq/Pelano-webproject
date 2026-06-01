@@ -5,79 +5,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Pelano Resources Ltd - Premium forest products supplier in Tanzania. Treated timber, utility poles, marine plywood for construction, industrial and commercial applications.">
     <title>Pelano Resources Ltd - Mafinga | Premium Quality Resources</title>
+    <link rel="stylesheet" href="css/design-system.css">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        :root {
-            --primary-color: #4CAF50;
-            --secondary-color: #52B788;
-            --accent-color: #c38b44;
-            --text-color: #16312d;
-            --light-text: #56645d;
-            --bg-light: #edf2eb;
-        }
-
-        body {
-            background: linear-gradient(180deg, #f8f7f1 0%, #e7ede5 100%);
-            color: var(--text-color);
-        }
-
         .hero-carousel {
             position: relative;
+            height: 500px;
             overflow: hidden;
-            height: 100vh;
+            background: linear-gradient(135deg, #1b7034 0%, #2d9b4a 100%);
         }
 
         .hero-slide {
             display: none;
-            position: absolute;
             width: 100%;
             height: 100%;
             background-size: cover;
             background-position: center;
-        }
-
-        .hero-slide.active {
-            display: block;
             animation: fadeIn 1s ease-in-out;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
+        .hero-slide.active {
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
         }
 
-        @keyframes slideInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .carousel-controls {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 10;
         }
 
-        @keyframes slideInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .carousel-btn {
+            background: rgba(255, 255, 255, 0.7);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
         }
 
-        .hero-title {
-            animation: slideInDown 1.2s ease-out;
-            font-size: 3.5rem;
-            font-weight: 800;
-            color: white;
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        .carousel-btn:hover {
+            background: white;
+            transform: scale(1.1);
         }
 
-        .hero-subtitle {
-            animation: slideInUp 1.4s ease-out;
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-carousel {
+                height: 300px;
+            }
+
+            .hero-title {
+                font-size: 2rem !important;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
             font-size: 1.5rem;
             color: white;
             text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
