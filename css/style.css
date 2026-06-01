@@ -2535,7 +2535,23 @@ body.dark-mode .legal-content strong {
     .legal-content {
         padding: 0 15px;
     }
-}
+    
+    /* Hero buttons - full width on mobile */
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+    
+    .hero-buttons .btn {
+        width: 100% !important;
+        padding: 14px 16px !important;
+        font-size: 14px !important;
+        min-height: 48px !important;
+        display: block !important;
+        margin: 0 !important;
+    }
 }
 
 /* ===== LOCATION MARKER ICON ===== */
