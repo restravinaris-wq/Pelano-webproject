@@ -7,148 +7,292 @@
     <title>Testimonials - Pelano Resources Ltd</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #52B788;
+            --accent-color: #c38b44;
+            --text-color: #16312d;
+            --light-text: #56645d;
+            --bg-light: #edf2eb;
+        }
+
+        body {
+            background: linear-gradient(180deg, #f8f7f1 0%, #e7ede5 100%);
+            color: var(--text-color);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
         .testimonial-carousel {
             position: relative;
         }
+
         .testimonial-slide {
             display: none;
+            animation: fadeIn 1s ease-in-out;
         }
+
         .testimonial-slide.active {
             display: block;
-            animation: fadeIn 0.5s ease-in-out;
         }
+
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
+
+        .testimonial-card {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .featured-testimonial {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px;
+            padding: 50px;
+            box-shadow: 0 8px 30px rgba(76, 175, 80, 0.3);
+            margin-bottom: 30px;
+        }
+
+        .star-rating {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .testimonial-role {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .carousel-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background: #5CB85C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.2);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--light-text);
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #5CB85C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+        }
     </style>
 </head>
-<body class="font-sans text-gray-900 dark:text-white dark:bg-gray-900">
+<body class="font-sans">
     <!-- Navigation -->
-    <nav class="bg-white dark:bg-gray-800 shadow sticky top-0 z-50">
+    <nav class="bg-white shadow sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center space-x-2">
                     <img src="images/pelano-logo.png" alt="Pelano Resources" class="h-10 w-10">
-                    <span class="font-bold text-lg hidden sm:inline">Pelano Resources</span>
+                    <span class="font-bold text-lg hidden sm:inline" style="color: var(--primary-color);">Pelano Resources</span>
                 </div>
                 <div class="hidden md:flex space-x-8">
-                    <a href="index.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Home</a>
-                    <a href="about.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">About</a>
-                    <a href="products.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Products</a>
-                    <a href="services.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Services</a>
-                    <a href="gallery.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Gallery</a>
-                    <a href="testimonials.html" class="text-blue-600 hover:text-blue-700 font-semibold">Testimonials</a>
-                    <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Contact</a>
+                    <a href="index.html" style="color: var(--secondary-color);" class="hover:text-opacity-80">Home</a>
+                    <a href="about.html" style="color: var(--secondary-color);" class="hover:text-opacity-80">About</a>
+                    <a href="products.html" style="color: var(--secondary-color);" class="hover:text-opacity-80">Products</a>
+                    <a href="services.html" style="color: var(--secondary-color);" class="hover:text-opacity-80">Services</a>
+                    <a href="gallery.html" style="color: var(--secondary-color);" class="hover:text-opacity-80">Gallery</a>
+                    <a href="testimonials.html" class="font-semibold" style="color: var(--primary-color);">Testimonials</a>
+                    <a href="contact.html" style="color: var(--secondary-color);" class="hover:text-opacity-80">Contact</a>
                 </div>
-                <button class="md:hidden text-2xl" id="menu-toggle">☰</button>
+                <button class="md:hidden text-2xl" id="menu-toggle" style="color: var(--secondary-color);">☰</button>
             </div>
             <div id="mobile-menu" class="hidden md:hidden pb-4">
-                <a href="index.html" class="block py-2 text-gray-700 dark:text-gray-300">Home</a>
-                <a href="about.html" class="block py-2 text-gray-700 dark:text-gray-300">About</a>
-                <a href="products.html" class="block py-2 text-gray-700 dark:text-gray-300">Products</a>
-                <a href="services.html" class="block py-2 text-gray-700 dark:text-gray-300">Services</a>
-                <a href="gallery.html" class="block py-2 text-gray-700 dark:text-gray-300">Gallery</a>
-                <a href="testimonials.html" class="block py-2 text-blue-600 font-semibold">Testimonials</a>
-                <a href="contact.html" class="block py-2 text-gray-700 dark:text-gray-300">Contact</a>
+                <a href="index.html" class="block py-2" style="color: var(--secondary-color);">Home</a>
+                <a href="about.html" class="block py-2" style="color: var(--secondary-color);">About</a>
+                <a href="products.html" class="block py-2" style="color: var(--secondary-color);">Products</a>
+                <a href="services.html" class="block py-2" style="color: var(--secondary-color);">Services</a>
+                <a href="gallery.html" class="block py-2" style="color: var(--secondary-color);">Gallery</a>
+                <a href="testimonials.html" class="block py-2 font-semibold" style="color: var(--primary-color);">Testimonials</a>
+                <a href="contact.html" class="block py-2" style="color: var(--secondary-color);">Contact</a>
             </div>
         </div>
     </nav>
 
     <!-- Page Header -->
-    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
+    <section class="page-header py-16">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <h1 class="text-4xl sm:text-5xl font-bold mb-4">What Our Clients Say</h1>
-            <p class="text-lg">Success stories from contractors and businesses across Tanzania</p>
+            <p class="text-lg text-white text-opacity-90">Success stories from contractors and businesses across Tanzania</p>
         </div>
     </section>
 
     <!-- Testimonials Section -->
-    <section class="py-16 bg-gray-50 dark:bg-gray-800">
+    <section class="py-16">
         <div class="max-w-7xl mx-auto px-4">
-            <!-- Featured Testimonial Carousel -->
+            <!-- Featured Testimonial Carousel - AUTO PLAYS -->
             <div class="testimonial-carousel mb-16">
                 <div class="testimonial-slide active">
-                    <div class="bg-white dark:bg-gray-700 rounded-lg shadow-lg p-8 md:p-12">
-                        <div class="flex items-center mb-6">
-                            <div class="text-yellow-400 text-lg">★★★★★</div>
-                        </div>
-                        <p class="text-lg text-gray-600 dark:text-gray-400 mb-6 italic">"Pelano Resources provided excellent quality materials for our construction project. Their attention to detail and professional service made the entire process smooth and efficient."</p>
-                        <div>
-                            <p class="font-bold">John Mwandishi</p>
-                            <p class="text-gray-600 dark:text-gray-400">Construction Contractor, Dar es Salaam</p>
-                        </div>
+                    <div class="featured-testimonial">
+                        <div class="star-rating">★★★★★</div>
+                        <p class="testimonial-text">"Pelano Resources provided excellent quality materials for our construction project. Their attention to detail and professional service made the entire process smooth and efficient."</p>
+                        <p class="testimonial-author">John Mwandishi</p>
+                        <p class="testimonial-role">Construction Contractor, Dar es Salaam</p>
                     </div>
                 </div>
                 <div class="testimonial-slide">
-                    <div class="bg-white dark:bg-gray-700 rounded-lg shadow-lg p-8 md:p-12">
-                        <div class="flex items-center mb-6">
-                            <div class="text-yellow-400 text-lg">★★★★★</div>
-                        </div>
-                        <p class="text-lg text-gray-600 dark:text-gray-400 mb-6 italic">"As a bulk buyer, I'm impressed with their consistency, quality assurance, and competitive pricing. They're our go-to supplier for all forest products."</p>
-                        <div>
-                            <p class="font-bold">Faith Musyoka</p>
-                            <p class="text-gray-600 dark:text-gray-400">Industrial Buyer, Arusha</p>
-                        </div>
+                    <div class="featured-testimonial">
+                        <div class="star-rating">★★★★★</div>
+                        <p class="testimonial-text">"As a bulk buyer, I'm impressed with their consistency, quality assurance, and competitive pricing. They're our go-to supplier for all forest products."</p>
+                        <p class="testimonial-author">Faith Musyoka</p>
+                        <p class="testimonial-role">Industrial Buyer, Arusha</p>
                     </div>
                 </div>
                 <div class="testimonial-slide">
-                    <div class="bg-white dark:bg-gray-700 rounded-lg shadow-lg p-8 md:p-12">
-                        <div class="flex items-center mb-6">
-                            <div class="text-yellow-400 text-lg">★★★★★</div>
-                        </div>
-                        <p class="text-lg text-gray-600 dark:text-gray-400 mb-6 italic">"Reliable delivery, excellent quality, and outstanding customer service. Pelano Resources is the best in the business!"</p>
-                        <div>
-                            <p class="font-bold">Samuel Kipchoge</p>
-                            <p class="text-gray-600 dark:text-gray-400">Building Contractor, Mbeya</p>
-                        </div>
+                    <div class="featured-testimonial">
+                        <div class="star-rating">★★★★★</div>
+                        <p class="testimonial-text">"Reliable delivery, excellent quality, and outstanding customer service. Pelano Resources is the best in the business!"</p>
+                        <p class="testimonial-author">Samuel Kipchoge</p>
+                        <p class="testimonial-role">Building Contractor, Mbeya</p>
                     </div>
                 </div>
 
                 <!-- Carousel Controls -->
-                <div class="flex justify-center gap-4 mt-8">
-                    <button onclick="prevTestimonial()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded">← Previous</button>
-                    <button onclick="nextTestimonial()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded">Next →</button>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" onclick="prevTestimonial()">← Previous</button>
+                    <button class="carousel-btn" onclick="nextTestimonial()">Next →</button>
                 </div>
+                <p class="text-center mt-4 text-sm" style="color: var(--text-color);">
+                    <span id="testimonial-counter">1</span> / 3 (Auto-plays every 6 seconds)
+                </p>
             </div>
 
             <!-- All Testimonials Grid -->
-            <h2 class="text-3xl font-bold mb-12 text-center">More Client Reviews</h2>
+            <h2 class="text-3xl font-bold section-title text-center mb-12">More Client Reviews</h2>
             <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-lg p-6">
-                    <div class="text-yellow-400 mb-3">★★★★★</div>
-                    <p class="text-gray-600 dark:text-gray-400 mb-4">"Best quality timber products at competitive prices. Highly recommend for any construction project."</p>
-                    <p class="font-bold">Moses Kazimoto</p>
-                    <p class="text-sm text-gray-600 dark:text-gray-400">Builder, Dodoma</p>
+                <div class="testimonial-card">
+                    <div class="star-rating">★★★★★</div>
+                    <p style="color: var(--light-text);" class="mb-4">"Best quality timber products at competitive prices. Highly recommend for any construction project."</p>
+                    <p class="testimonial-author">Moses Kazimoto</p>
+                    <p class="testimonial-role">Builder, Dodoma</p>
                 </div>
-                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-lg p-6">
-                    <div class="text-yellow-400 mb-3">★★★★★</div>
-                    <p class="text-gray-600 dark:text-gray-400 mb-4">"Professional team, reliable delivery, and premium quality materials. They've been our partner for 5+ years."</p>
-                    <p class="font-bold">Grace Matumbi</p>
-                    <p class="text-sm text-gray-600 dark:text-gray-400">Development Manager, Njombe</p>
+                <div class="testimonial-card">
+                    <div class="star-rating">★★★★★</div>
+                    <p style="color: var(--light-text);" class="mb-4">"Professional team, reliable delivery, and premium quality materials. They've been our partner for 5+ years."</p>
+                    <p class="testimonial-author">Grace Matumbi</p>
+                    <p class="testimonial-role">Development Manager, Njombe</p>
                 </div>
-                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-lg p-6">
-                    <div class="text-yellow-400 mb-3">★★★★★</div>
-                    <p class="text-gray-600 dark:text-gray-400 mb-4">"Fast turnaround times and excellent communication. They truly understand customer needs."</p>
-                    <p class="font-bold">Peter Mushi</p>
-                    <p class="text-sm text-gray-600 dark:text-gray-400">Project Manager, Iringa</p>
+                <div class="testimonial-card">
+                    <div class="star-rating">★★★★★</div>
+                    <p style="color: var(--light-text);" class="mb-4">"Fast turnaround times and excellent communication. They truly understand customer needs."</p>
+                    <p class="testimonial-author">Peter Mushi</p>
+                    <p class="testimonial-role">Project Manager, Iringa</p>
                 </div>
-                <div class="bg-white dark:bg-gray-700 rounded-lg shadow-lg p-6">
-                    <div class="text-yellow-400 mb-3">★★★★★</div>
-                    <p class="text-gray-600 dark:text-gray-400 mb-4">"Consistent quality and great support. Pelano Resources is our preferred supplier."</p>
-                    <p class="font-bold">Sarah Njama</p>
-                    <p class="text-sm text-gray-600 dark:text-gray-400">Procurement Officer, Moshi</p>
+                <div class="testimonial-card">
+                    <div class="star-rating">★★★★★</div>
+                    <p style="color: var(--light-text);" class="mb-4">"Consistent quality and great support. Pelano Resources is our preferred supplier."</p>
+                    <p class="testimonial-author">Sarah Njama</p>
+                    <p class="testimonial-role">Procurement Officer, Moshi</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- CTA Section -->
-    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
+    <section class="cta-section py-16">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <h2 class="text-3xl font-bold mb-4">Join Our Satisfied Clients</h2>
-            <p class="text-lg mb-8">Experience quality, reliability, and professional service with Pelano Resources</p>
-            <a href="contact.html" class="inline-block bg-white text-blue-600 hover:bg-gray-100 font-bold py-3 px-8 rounded transition">Get Started Today</a>
+            <p class="text-lg mb-8 text-white text-opacity-90">Experience quality, reliability, and professional service with Pelano Resources</p>
+            <a href="contact.html" class="inline-block bg-white text-green-600 hover:bg-gray-100 font-bold py-3 px-8 rounded transition">Get Started Today</a>
         </div>
     </section>
 
@@ -157,11 +301,11 @@
         <div class="max-w-7xl mx-auto px-4">
             <div class="grid md:grid-cols-4 gap-8 mb-8">
                 <div>
-                    <h4 class="font-bold mb-4">Pelano Resources</h4>
+                    <h4 class="font-bold mb-4" style="color: var(--accent-color);">Pelano Resources</h4>
                     <p class="text-gray-400">Premium forest products supplier in Tanzania</p>
                 </div>
                 <div>
-                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <h4 class="font-bold mb-4" style="color: var(--accent-color);">Quick Links</h4>
                     <ul class="space-y-2 text-gray-400">
                         <li><a href="index.html" class="hover:text-white">Home</a></li>
                         <li><a href="about.html" class="hover:text-white">About</a></li>
@@ -169,7 +313,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="font-bold mb-4">Support</h4>
+                    <h4 class="font-bold mb-4" style="color: var(--accent-color);">Support</h4>
                     <ul class="space-y-2 text-gray-400">
                         <li><a href="contact.html" class="hover:text-white">Contact</a></li>
                         <li><a href="privacy.html" class="hover:text-white">Privacy</a></li>
@@ -177,7 +321,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="font-bold mb-4">Connect</h4>
+                    <h4 class="font-bold mb-4" style="color: var(--accent-color);">Connect</h4>
                     <p class="text-gray-400">Follow us on social media</p>
                 </div>
             </div>
@@ -190,10 +334,16 @@
     <script>
         let currentTestimonial = 0;
         const testimonials = document.querySelectorAll('.testimonial-slide');
+        let autoPlayInterval;
 
         function showTestimonial(index) {
             testimonials.forEach(t => t.classList.remove('active'));
             testimonials[index].classList.add('active');
+            document.getElementById('testimonial-counter').textContent = index + 1;
+            
+            // Restart auto-play timer when manually changed
+            clearInterval(autoPlayInterval);
+            startAutoPlay();
         }
 
         function nextTestimonial() {
@@ -206,10 +356,18 @@
             showTestimonial(currentTestimonial);
         }
 
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(nextTestimonial, 6000); // Auto-play every 6 seconds
+        }
+
+        // Start auto-play on page load
+        startAutoPlay();
+
         document.getElementById('menu-toggle').addEventListener('click', function() {
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
         });
+
         document.querySelectorAll('#mobile-menu a').forEach(link => {
             link.addEventListener('click', function() {
                 document.getElementById('mobile-menu').classList.add('hidden');

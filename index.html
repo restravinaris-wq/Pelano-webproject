@@ -4,15 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Pelano Resources Ltd - Premium forest products supplier in Tanzania. Treated timber, utility poles, marine plywood for construction, industrial and commercial applications.">
-    <meta name="keywords" content="forest products, treated timber, poles, plywood, construction materials, Tanzania supplier">
-    <meta name="author" content="Pelano Resources Ltd">
     <title>Pelano Resources Ltd - Mafinga | Premium Quality Resources</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #52B788;
+            --accent-color: #c38b44;
+            --text-color: #16312d;
+            --light-text: #56645d;
+            --bg-light: #edf2eb;
+        }
+
+        body {
+            background: linear-gradient(180deg, #f8f7f1 0%, #e7ede5 100%);
+            color: var(--text-color);
+        }
+
         .hero-carousel {
             position: relative;
             overflow: hidden;
+            height: 100vh;
         }
+
         .hero-slide {
             display: none;
             position: absolute;
@@ -21,14 +35,64 @@
             background-size: cover;
             background-position: center;
         }
+
         .hero-slide.active {
             display: block;
             animation: fadeIn 1s ease-in-out;
         }
+
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            animation: slideInDown 1.2s ease-out;
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            animation: slideInUp 1.4s ease-out;
+            font-size: 1.5rem;
+            color: white;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-button {
+            animation: slideInUp 1.6s ease-out;
+            transition: all 0.3s ease;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+
         .carousel-dots {
             display: flex;
             justify-content: center;
@@ -39,6 +103,7 @@
             transform: translateX(-50%);
             z-index: 10;
         }
+
         .dot {
             width: 12px;
             height: 12px;
@@ -47,47 +112,112 @@
             cursor: pointer;
             transition: all 0.3s ease;
         }
+
         .dot.active {
             background: white;
             transform: scale(1.3);
         }
+
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .feature-card {
+            background: white;
+            transition: all 0.3s ease;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.2);
+        }
+
+        .feature-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .feature-card p {
+            color: var(--light-text);
+            line-height: 1.6;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #5CB85C;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+        }
     </style>
 </head>
-<body class="font-sans text-gray-900 dark:text-white dark:bg-gray-900">
+<body class="font-sans">
 
     <!-- Navigation -->
-    <nav class="bg-white dark:bg-gray-800 shadow sticky top-0 z-50">
+    <nav class="bg-white shadow sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
                 <div class="flex items-center space-x-2">
                     <img src="images/pelano-logo.png" alt="Pelano Resources" class="h-10 w-10">
-                    <span class="font-bold text-lg hidden sm:inline">Pelano Resources</span>
+                    <span class="font-bold text-lg hidden sm:inline" style="color: var(--primary-color);">Pelano Resources</span>
                 </div>
                 <div class="hidden md:flex space-x-8">
-                    <a href="index.html" class="text-blue-600 hover:text-blue-700 font-semibold">Home</a>
-                    <a href="about.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">About</a>
-                    <a href="products.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Products</a>
-                    <a href="services.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Services</a>
-                    <a href="gallery.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Gallery</a>
-                    <a href="testimonials.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Testimonials</a>
-                    <a href="contact.html" class="text-gray-700 dark:text-gray-300 hover:text-blue-600">Contact</a>
+                    <a href="index.html" class="font-semibold" style="color: var(--primary-color);">Home</a>
+                    <a href="about.html" style="color: var(--secondary-color);" class="hover:text-opacity-80">About</a>
+                    <a href="products.html" style="color: var(--secondary-color);" class="hover:text-opacity-80">Products</a>
+                    <a href="services.html" style="color: var(--secondary-color);" class="hover:text-opacity-80">Services</a>
+                    <a href="gallery.html" style="color: var(--secondary-color);" class="hover:text-opacity-80">Gallery</a>
+                    <a href="testimonials.html" style="color: var(--secondary-color);" class="hover:text-opacity-80">Testimonials</a>
+                    <a href="contact.html" style="color: var(--secondary-color);" class="hover:text-opacity-80">Contact</a>
                 </div>
-                <button class="md:hidden text-2xl" id="menu-toggle">☰</button>
+                <button class="md:hidden text-2xl" id="menu-toggle" style="color: var(--secondary-color);">☰</button>
             </div>
             <div id="mobile-menu" class="hidden md:hidden pb-4">
-                <a href="index.html" class="block py-2 text-blue-600 font-semibold">Home</a>
-                <a href="about.html" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">About</a>
-                <a href="products.html" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Products</a>
-                <a href="services.html" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Services</a>
-                <a href="gallery.html" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Gallery</a>
-                <a href="testimonials.html" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Testimonials</a>
-                <a href="contact.html" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-blue-600">Contact</a>
+                <a href="index.html" class="block py-2 font-semibold" style="color: var(--primary-color);">Home</a>
+                <a href="about.html" class="block py-2" style="color: var(--secondary-color);">About</a>
+                <a href="products.html" class="block py-2" style="color: var(--secondary-color);">Products</a>
+                <a href="services.html" class="block py-2" style="color: var(--secondary-color);">Services</a>
+                <a href="gallery.html" class="block py-2" style="color: var(--secondary-color);">Gallery</a>
+                <a href="testimonials.html" class="block py-2" style="color: var(--secondary-color);">Testimonials</a>
+                <a href="contact.html" class="block py-2" style="color: var(--secondary-color);">Contact</a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Carousel Section -->
-    <section class="hero-carousel relative bg-gray-900 h-80 sm:h-96 md:h-[500px] lg:h-screen">
+    <!-- Hero Carousel Section with Animations -->
+    <section class="hero-carousel">
         <div class="hero-slide active" style="background-image: url('images/home/PFP_8254.jpg');"></div>
         <div class="hero-slide" style="background-image: url('images/home/IMG-20251120-WA0019.jpg');"></div>
         <div class="hero-slide" style="background-image: url('images/home/PXL_20260220_100201548.jpg');"></div>
@@ -95,11 +225,11 @@
         
         <div class="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center z-5">
             <div class="text-center text-white px-4">
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold mb-4">Pelano Resources</h1>
-                <p class="text-lg sm:text-2xl mb-8">Treated Timber, Utility Poles, Telecom Poles & Pallets</p>
+                <h1 class="hero-title">Pelano Resources</h1>
+                <p class="hero-subtitle mb-8">Treated Timber, Utility Poles, Telecom Poles & Pallets</p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="products.html" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded transition">Explore Products</a>
-                    <a href="contact.html" class="bg-gray-600 hover:bg-gray-700 text-white font-bold py-3 px-8 rounded transition">Request Quote</a>
+                    <a href="products.html" class="btn-primary hero-button">Explore Products</a>
+                    <a href="contact.html" class="btn-primary hero-button" style="background: rgba(255,255,255,0.2); border: 2px solid white;">Request Quote</a>
                 </div>
             </div>
         </div>
@@ -114,14 +244,14 @@
     </section>
 
     <!-- About Preview -->
-    <section class="py-16 bg-white dark:bg-gray-800">
+    <section class="py-20" style="background: white;">
         <div class="max-w-7xl mx-auto px-4">
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div>
-                    <h2 class="text-4xl font-bold mb-4">About Pelano Resources</h2>
-                    <p class="text-gray-600 dark:text-gray-400 mb-4">Pelano Resources Ltd is a leading supplier of premium forest products based in Mafinga, Tanzania. With years of industry expertise, we specialize in treated timber, utility poles, and high-grade plywood for construction, industrial, and commercial applications.</p>
-                    <p class="text-gray-600 dark:text-gray-400 mb-6">We are committed to providing world-class forest products that meet international quality standards. Our products serve contractors, builders, industries, and businesses across Tanzania and beyond.</p>
-                    <a href="about.html" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded transition">Learn More</a>
+                    <h2 class="text-4xl font-bold section-title mb-6">About Pelano Resources</h2>
+                    <p style="color: var(--light-text);" class="mb-4">Pelano Resources Ltd is a leading supplier of premium forest products based in Mafinga, Tanzania. With years of industry expertise, we specialize in treated timber, utility poles, and high-grade plywood for construction, industrial, and commercial applications.</p>
+                    <p style="color: var(--light-text);" class="mb-6">We are committed to providing world-class forest products that meet international quality standards. Our products serve contractors, builders, industries, and businesses across Tanzania and beyond.</p>
+                    <a href="about.html" class="btn-primary">Learn More</a>
                 </div>
                 <img src="images/home/PFP_8254.jpg" alt="Pelano Resources Facility" class="rounded-lg shadow-lg h-96 object-cover">
             </div>
@@ -129,74 +259,74 @@
     </section>
 
     <!-- Featured Products -->
-    <section class="py-16 bg-gray-50 dark:bg-gray-900">
+    <section class="py-20" style="background: var(--bg-light);">
         <div class="max-w-7xl mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-12">Featured Products</h2>
+            <h2 class="text-4xl font-bold section-title text-center mb-12">Featured Products</h2>
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg hover:shadow-xl transition">
-                    <h3 class="text-2xl font-bold mb-4">Treated Timber</h3>
-                    <p class="text-gray-600 dark:text-gray-400 mb-4">Premium pressure-treated timber for long-lasting durability and protection.</p>
-                    <a href="products.html" class="text-blue-600 hover:underline font-semibold">View Details →</a>
+                <div class="feature-card">
+                    <h3>Treated Timber</h3>
+                    <p>Premium pressure-treated timber for long-lasting durability and protection.</p>
+                    <a href="products.html" class="text-blue-600 hover:underline font-semibold mt-4 inline-block">View Details →</a>
                 </div>
-                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg hover:shadow-xl transition">
-                    <h3 class="text-2xl font-bold mb-4">Utility Poles</h3>
-                    <p class="text-gray-600 dark:text-gray-400 mb-4">Durable utility poles for telecommunications and power distribution.</p>
-                    <a href="products.html" class="text-blue-600 hover:underline font-semibold">View Details →</a>
+                <div class="feature-card">
+                    <h3>Utility Poles</h3>
+                    <p>Durable utility poles for telecommunications and power distribution.</p>
+                    <a href="products.html" class="text-blue-600 hover:underline font-semibold mt-4 inline-block">View Details →</a>
                 </div>
-                <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg hover:shadow-xl transition">
-                    <h3 class="text-2xl font-bold mb-4">Marine Plywood</h3>
-                    <p class="text-gray-600 dark:text-gray-400 mb-4">High-grade marine plywood with excellent water resistance properties.</p>
-                    <a href="products.html" class="text-blue-600 hover:underline font-semibold">View Details →</a>
+                <div class="feature-card">
+                    <h3>Marine Plywood</h3>
+                    <p>High-grade marine plywood with excellent water resistance properties.</p>
+                    <a href="products.html" class="text-blue-600 hover:underline font-semibold mt-4 inline-block">View Details →</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Why Choose Us -->
-    <section class="py-16 bg-white dark:bg-gray-800">
+    <section class="py-20" style="background: white;">
         <div class="max-w-7xl mx-auto px-4">
-            <h2 class="text-4xl font-bold text-center mb-12">Why Choose Pelano Resources</h2>
+            <h2 class="text-4xl font-bold section-title text-center mb-12">Why Choose Pelano Resources</h2>
             <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
-                <div class="text-center">
-                    <div class="text-4xl mb-4">✓</div>
-                    <h3 class="text-xl font-bold mb-2">Premium Quality</h3>
-                    <p class="text-gray-600 dark:text-gray-400">All products are pressure-treated and certified to international standards.</p>
+                <div class="feature-card">
+                    <div style="color: var(--primary-color);" class="text-4xl mb-4">✓</div>
+                    <h3>Premium Quality</h3>
+                    <p>All products are pressure-treated and certified to international standards.</p>
                 </div>
-                <div class="text-center">
-                    <div class="text-4xl mb-4">✓</div>
-                    <h3 class="text-xl font-bold mb-2">Reliable Delivery</h3>
-                    <p class="text-gray-600 dark:text-gray-400">Fast delivery to your site across Tanzania and beyond.</p>
+                <div class="feature-card">
+                    <div style="color: var(--primary-color);" class="text-4xl mb-4">✓</div>
+                    <h3>Reliable Delivery</h3>
+                    <p>Fast delivery to your site across Tanzania and beyond.</p>
                 </div>
-                <div class="text-center">
-                    <div class="text-4xl mb-4">✓</div>
-                    <h3 class="text-xl font-bold mb-2">Expert Support</h3>
-                    <p class="text-gray-600 dark:text-gray-400">Professional guidance on product selection and specifications.</p>
+                <div class="feature-card">
+                    <div style="color: var(--primary-color);" class="text-4xl mb-4">✓</div>
+                    <h3>Expert Support</h3>
+                    <p>Professional guidance on product selection and specifications.</p>
                 </div>
-                <div class="text-center">
-                    <div class="text-4xl mb-4">✓</div>
-                    <h3 class="text-xl font-bold mb-2">Competitive Pricing</h3>
-                    <p class="text-gray-600 dark:text-gray-400">Best value for money without compromising quality.</p>
+                <div class="feature-card">
+                    <div style="color: var(--primary-color);" class="text-4xl mb-4">✓</div>
+                    <h3>Competitive Pricing</h3>
+                    <p>Best value for money without compromising quality.</p>
                 </div>
-                <div class="text-center">
-                    <div class="text-4xl mb-4">✓</div>
-                    <h3 class="text-xl font-bold mb-2">Industry Experience</h3>
-                    <p class="text-gray-600 dark:text-gray-400">Years of expertise serving contractors and builders.</p>
+                <div class="feature-card">
+                    <div style="color: var(--primary-color);" class="text-4xl mb-4">✓</div>
+                    <h3>Industry Experience</h3>
+                    <p>Years of expertise serving contractors and builders.</p>
                 </div>
-                <div class="text-center">
-                    <div class="text-4xl mb-4">✓</div>
-                    <h3 class="text-xl font-bold mb-2">Customer Focused</h3>
-                    <p class="text-gray-600 dark:text-gray-400">Dedicated to meeting all your project needs.</p>
+                <div class="feature-card">
+                    <div style="color: var(--primary-color);" class="text-4xl mb-4">✓</div>
+                    <h3>Customer Focused</h3>
+                    <p>Dedicated to meeting all your project needs.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- CTA Section -->
-    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
+    <section class="cta-section py-16">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <h2 class="text-4xl font-bold mb-4">Ready to Work With Us?</h2>
-            <p class="text-lg mb-8">Get in touch with our team for a quote or to discuss your project needs.</p>
-            <a href="contact.html" class="inline-block bg-white text-blue-600 hover:bg-gray-100 font-bold py-3 px-8 rounded transition">Contact Us Today</a>
+            <p class="text-lg mb-8 text-white text-opacity-90">Get in touch with our team for a quote or to discuss your project needs.</p>
+            <a href="contact.html" class="inline-block bg-white text-green-600 hover:bg-gray-100 font-bold py-3 px-8 rounded transition">Contact Us Today</a>
         </div>
     </section>
 
@@ -205,11 +335,11 @@
         <div class="max-w-7xl mx-auto px-4">
             <div class="grid md:grid-cols-4 gap-8 mb-8">
                 <div>
-                    <h4 class="font-bold mb-4">Pelano Resources</h4>
+                    <h4 class="font-bold mb-4" style="color: var(--accent-color);">Pelano Resources</h4>
                     <p class="text-gray-400">Premium forest products supplier in Tanzania</p>
                 </div>
                 <div>
-                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <h4 class="font-bold mb-4" style="color: var(--accent-color);">Quick Links</h4>
                     <ul class="space-y-2 text-gray-400">
                         <li><a href="index.html" class="hover:text-white">Home</a></li>
                         <li><a href="about.html" class="hover:text-white">About</a></li>
@@ -217,7 +347,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="font-bold mb-4">Support</h4>
+                    <h4 class="font-bold mb-4" style="color: var(--accent-color);">Support</h4>
                     <ul class="space-y-2 text-gray-400">
                         <li><a href="contact.html" class="hover:text-white">Contact</a></li>
                         <li><a href="privacy.html" class="hover:text-white">Privacy</a></li>
@@ -225,7 +355,7 @@
                     </ul>
                 </div>
                 <div>
-                    <h4 class="font-bold mb-4">Connect</h4>
+                    <h4 class="font-bold mb-4" style="color: var(--accent-color);">Connect</h4>
                     <p class="text-gray-400">Follow us on social media</p>
                 </div>
             </div>
@@ -257,12 +387,14 @@
             showSlide(currentIndex);
         }
 
+        // Auto-play carousel every 5 seconds
         setInterval(nextSlide, 5000);
 
         document.getElementById('menu-toggle').addEventListener('click', function() {
             const menu = document.getElementById('mobile-menu');
             menu.classList.toggle('hidden');
         });
+        
         document.querySelectorAll('#mobile-menu a').forEach(link => {
             link.addEventListener('click', function() {
                 document.getElementById('mobile-menu').classList.add('hidden');
